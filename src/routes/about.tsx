@@ -33,7 +33,21 @@ function AboutPage() {
           <h1 className="max-w-5xl font-display text-5xl font-extrabold leading-[1.08] sm:text-6xl lg:text-7xl">We help good brands<br />find their <span className="text-trizen-lime">next audience.</span></h1>
           <div className="mt-12 grid gap-8 border-t border-background/20 pt-8 md:grid-cols-[0.65fr_1fr] md:gap-16">
             <p className="text-xs font-bold uppercase tracking-widest text-background/55">Trizen Marketing</p>
-            <p className="max-w-2xl text-lg leading-8 text-background/85">We’re a marketing, advertising, and media solutions company helping startups, growing businesses, and established brands strengthen their presence and expand their opportunities.</p>
+            <p className="max-w-2xl text-lg leading-8 text-background/85">
+              Trizen Marketing is the marketing, advertising, and media solutions
+              division of{" "}
+              <a
+                href="https://trizenventures.com?utm_source=chatgpt.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-background/50 underline-offset-4 transition-colors hover:text-trizen-lime"
+              >
+                Trizen Ventures
+              </a>
+              , focused on helping startups, growing businesses, and established
+              brands strengthen their presence, reach relevant audiences, and expand
+              their business opportunities.
+            </p>
           </div>
         </div>
       </section>
