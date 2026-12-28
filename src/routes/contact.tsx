@@ -39,15 +39,15 @@ function ContactPage() {
 
   return (
     <PageFrame>
-      <section className="bg-secondary">
+      <section className="border-b bg-white">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
           <Eyebrow>Get in touch</Eyebrow>
           <h1 className="max-w-4xl font-display text-5xl font-extrabold leading-[1.08] sm:text-6xl">Tell us what you’re <span className="text-trizen-blue">planning.</span></h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">A new idea, a growing brand, a campaign around the corner—we’d love to hear what’s next for your business.</p>
         </div>
       </section>
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1fr_0.8fr] md:gap-20 lg:px-12 lg:py-20">
-        <div>
+      <section className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.15fr_.85fr] md:gap-10 lg:px-12 lg:py-16">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
           <Eyebrow>Start a conversation</Eyebrow>
           <h2 className="mb-8 font-display text-3xl font-extrabold">A little about your plans.</h2>
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -67,8 +67,8 @@ function ContactPage() {
             </div>
           )}
         </div>
-        <aside className="border-t border-border pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
-          <Eyebrow>The right conversation starts here</Eyebrow>
+        <aside className="contact-info-panel rounded-2xl bg-[#101b38] p-6 text-white sm:p-8 lg:p-10">
+          <Eyebrow light>The right conversation starts here</Eyebrow>
           <p className="max-w-md font-display text-2xl font-extrabold leading-snug">Let’s talk about connecting your brand with new markets, media, and audiences.</p>
           <div className="mt-9 space-y-6">
             <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-start gap-4 group">

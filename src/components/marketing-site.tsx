@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
+  Building2,
   CalendarDays,
+  ChartNoAxesCombined,
+  ChevronDown,
+  ClipboardList,
+  Compass,
   Facebook,
   Instagram,
   Linkedin,
-  Layers3,
   Mail,
+  Phone,
   MapPin,
   Megaphone,
   Menu,
@@ -21,60 +25,74 @@ import { Button } from "@/components/ui/button";
 
 export const CONTACT_EMAIL = "contact@trizenventures.com";
 
+export const marketingServiceMenu = [
+  ["SEO", ["On-Page SEO", "Technical SEO", "Local SEO", "AEO & GEO"]],
+  ["Social Media", ["Instagram & Facebook", "LinkedIn", "YouTube Optimization", "Community Management"]],
+  ["Performance Marketing", ["Google Ads", "Meta Ads", "YouTube Ads", "Lead Generation"]],
+  ["Influencer & Creator", ["Nano to Macro Influencers", "Creator Collaborations", "Campaign Management"]],
+  ["Content Marketing", ["Creative Design", "SEO Copywriting", "Video Scripts", "Marketing Collateral"]],
+  ["Photography & Video", ["Product Photography", "Reels & Short-Form Video", "Corporate Films", "Post-Production"]],
+  ["WhatsApp Marketing", ["Business API Integration", "Bulk Campaigns", "Broadcast Management", "Read Analytics"]],
+  ["Email & SMS", ["Email Campaigns", "Newsletters", "Bulk SMS", "Re-engagement"]],
+  ["Marketing Automation", ["Chatbot Automation", "Lead Nurturing", "CRM Integration", "Campaign Workflows"]],
+  ["Apartment & Community", ["Society Branding", "Lift & Lobby Advertising", "Stall Promotions", "Hyperlocal Marketing"]],
+  ["Band Explorers", ["Live Band Performances", "Corporate Music Events", "Private Parties", "Brand Promotions"]],
+  ["Strategy & Analytics", ["360° Marketing Strategy", "Market Research", "KPI Tracking", "ROI Analysis"]],
+] as const;
+
 export const services = [
   {
     number: "01",
     title: "Brand strategy & positioning",
-    description: "A clearer story, sharper positioning, and a practical route to market.",
-    icon: Sparkles,
+    description: "Define who you serve and why they should choose your brand.",
+    icon: Compass,
   },
   {
     number: "02",
     title: "Media planning & buying",
-    description: "The right channels, the right placements, and a budget built to work harder.",
+    description: "Choose channels, negotiate rates and book ad placements.",
     icon: Radio,
   },
   {
     number: "03",
     title: "Outdoor & transit advertising",
-    description: "Take your message out into the real world where your audience already is.",
+    description: "Reach commuters with billboards and ads along their daily routes.",
     icon: MapPin,
   },
   {
     number: "04",
     title: "Digital & performance marketing",
-    description: "Connected digital campaigns designed to turn attention into action.",
-    icon: ArrowUpRight,
+    description: "Run search and social ads, then adjust spend based on results.",
+    icon: ChartNoAxesCombined,
   },
   {
     number: "05",
     title: "Influencer & creator collaborations",
-    description: "Meaningful partnerships with voices your audience already trusts.",
+    description: "Partner with creators your audience already follows and trusts.",
     icon: Megaphone,
   },
   {
     number: "06",
     title: "Apartment & community advertising",
-    description: "Reach people in the places they live, meet, and spend their time.",
-    icon: Layers3,
+    description: "Reach residents through lobby ads, lift displays and local promotions.",
+    icon: Building2,
   },
   {
     number: "07",
     title: "Events & brand activations",
-    description: "Create moments that bring your brand to life, face to face.",
+    description: "Give people a chance to try your products at live events.",
     icon: Sparkles,
   },
   {
     number: "08",
     title: "Advertising campaign management",
-    description: "From first brief to final placement, keep every moving part moving.",
-    icon: ArrowRight,
+    description: "Coordinate creative work, deadlines and reporting across channels.",
+    icon: ClipboardList,
   },
 ];
 
 const navigation = [
   { to: "/services" as const, label: "What we do" },
-  { to: "/about" as const, label: "Who we are" },
   { to: "/contact" as const, label: "Get in touch" },
 ];
 
@@ -87,8 +105,34 @@ export function SiteHeader() {
   }, [location.pathname]);
 
   return (
-    <header className="relative z-50 w-full border-b border-zinc-200/90 bg-background">
-      <div className="mx-auto grid h-[72px] w-full max-w-[1400px] grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:px-12">
+    <header className={`${location.pathname === "/" ? "home-header" : "relative"} z-50 w-full border-b border-zinc-200/90 bg-background`}>
+      <div className="border-b border-zinc-100 bg-zinc-50/80">
+        <div className="mx-auto flex h-9 max-w-[1400px] items-center justify-between px-5 text-[11px] font-semibold text-zinc-600 sm:px-8 lg:px-12">
+          <div className="flex items-center gap-5">
+            <Link to="/about" className="hover:text-trizen-blue">Blogs</Link>
+          </div>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <Link to="/contact" className="flex items-center gap-1.5 hover:text-trizen-blue">
+              <Phone className="size-3" /> Talk to our team
+            </Link>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="hidden hover:text-trizen-blue md:inline">
+              {CONTACT_EMAIL}
+            </a>
+            <div className="hidden items-center gap-2 text-zinc-500 sm:flex">
+              <a href="https://www.linkedin.com/company/trizenventuresllp/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <Linkedin className="size-3.5 hover:text-trizen-blue" />
+              </a>
+              <a href="https://www.instagram.com/trizenventures" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <Instagram className="size-3.5 hover:text-trizen-blue" />
+              </a>
+              <a href="https://www.facebook.com/trizenventures/" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <Facebook className="size-3.5 hover:text-trizen-blue" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto grid h-[72px] w-full max-w-[1400px] grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 xl:grid-cols-[1fr_auto_1fr] lg:px-12 home-nav-inner">
         <Link to="/" aria-label="Trizen Marketing home" onClick={() => setMenuOpen(false)} className="group flex items-center gap-2.5">
           <img
             src="/lovable-uploads/trizen-logo.png"
@@ -98,24 +142,27 @@ export function SiteHeader() {
             className="h-7 w-auto sm:h-8"
           />
         </Link>
-        <nav aria-label="Main navigation" className="hidden items-center justify-self-center gap-1 lg:flex">
-          {navigation.map((item) => {
-            const active = location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
-            return (
-            <Link key={`${item.to}-${item.label}`} to={item.to} className={`group relative inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-200 ${active ? "text-indigo-700" : "text-zinc-600 hover:text-indigo-700"}`}>
-              {item.label}
-              <span aria-hidden="true" className={`absolute inset-x-3 bottom-1 h-px origin-left bg-indigo-600 transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
-            </Link>
-            );
-          })}
+        <nav aria-label="Main navigation" className="hidden items-center justify-self-center gap-1 xl:flex">
+          <div className="group relative">
+            <Link to="/services" aria-current={location.pathname.startsWith("/services") ? "page" : undefined} className={`group relative inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium transition-colors duration-200 ${location.pathname.startsWith("/services") ? "text-indigo-700" : "text-zinc-600 hover:text-indigo-700"}`}><span className="relative">Services<span aria-hidden="true" className="absolute inset-x-0 -bottom-2 h-px origin-left bg-indigo-600 transition-transform duration-300 group-hover:scale-x-100" /></span><ChevronDown className="size-3 opacity-70" /></Link>
+            <div className="invisible absolute left-1/2 top-full z-50 mt-2 w-[900px] -translate-x-1/2 translate-y-2 border border-zinc-200 bg-white p-4 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+              <div className="mb-4 flex items-end justify-between border-b border-zinc-100 pb-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-600">Strategy · Creative · Growth</p><p className="mt-1 text-sm font-semibold text-zinc-900">Find the right service for your next move.</p></div><Link to="/services" className="text-xs font-bold text-indigo-600 hover:text-indigo-800">View all →</Link></div>
+              <div className="grid grid-cols-4 gap-x-5 gap-y-4">{marketingServiceMenu.map(([title, items]) => <div key={title}><Link to="/services" className="text-[11px] font-extrabold text-zinc-900 hover:text-indigo-700">{title}</Link><ul className="mt-1.5 space-y-0.5">{items.map((item) => <li key={item} className="text-[10px] leading-4 text-zinc-500">{item}</li>)}</ul></div>)}</div>
+            </div>
+          </div>
+          <div className="group relative"><button type="button" className="nav-dropdown-trigger inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-sm font-medium text-zinc-600 hover:text-indigo-700"><span className="relative">Industries<span aria-hidden="true" className="absolute inset-x-0 -bottom-2 h-px origin-left bg-indigo-600 transition-transform duration-300 group-hover:scale-x-100" /></span><ChevronDown className="size-3 opacity-70" /></button><div className="invisible absolute left-0 top-full z-50 mt-3 w-56 translate-y-2 border border-zinc-200 bg-white p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">{["Real Estate & Communities", "Retail & Food", "Corporate & B2B", "Events & Entertainment"].map((item) => <Link key={item} to="/contact" className="block py-2 px-3 text-xs font-semibold text-zinc-600 hover:bg-indigo-50 hover:text-indigo-700">{item}</Link>)}</div></div>
+          <div className="group relative"><Link to="/our-work" aria-current={location.pathname === "/our-work" ? "page" : undefined} className={`nav-simple-link inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium ${location.pathname === "/our-work" ? "text-indigo-700" : "text-zinc-600 hover:text-indigo-700"}`}>Our Work<span aria-hidden="true" /></Link><div className="invisible absolute left-0 top-full z-50 mt-3 w-44 translate-y-2 border border-zinc-200 bg-white p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">{["Campaigns", "Case Studies", "Creative Showcase"].map((item) => <Link key={item} to="/our-work" className="block py-2 px-3 text-xs font-semibold text-zinc-600 hover:bg-indigo-50 hover:text-indigo-700">{item}</Link>)}</div></div>
+          <Link to="/services" className="nav-simple-link inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold text-zinc-700 hover:text-indigo-700">Band Explorers<span aria-hidden="true" /></Link>
+          <Link to="/" hash="pricing" className="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium text-zinc-600 hover:text-indigo-700">Pricing</Link>
+          <Link to="/about" aria-current={location.pathname === "/about" ? "page" : undefined} className="nav-simple-link inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium text-zinc-600 hover:text-indigo-700">About Us<span aria-hidden="true" /></Link>
         </nav>
         <div className="flex shrink-0 items-center justify-self-end gap-2">
-          <Link to="/contact" className="btn-book hidden h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold shadow-md shadow-indigo-600/15 transition-transform hover:-translate-y-0.5 lg:inline-flex">
-            Book a Consultation <CalendarDays aria-hidden="true" className="size-4" />
+          <Link to="/contact" aria-current={location.pathname === "/contact" ? "page" : undefined} className="btn-book hidden h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold shadow-md shadow-blue-950/20 transition-transform hover:-translate-y-0.5 xl:inline-flex">
+            Contact Us <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 xl:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
@@ -125,17 +172,24 @@ export function SiteHeader() {
         </div>
       </div>
       {menuOpen && (
-        <nav aria-label="Mobile navigation" className="absolute inset-x-0 top-full border-b border-zinc-200 bg-white px-5 pb-5 pt-2 shadow-xl lg:hidden">
+        <nav aria-label="Mobile navigation" className="absolute inset-x-0 top-full border-b border-zinc-200 bg-white px-5 pb-5 pt-2 shadow-xl xl:hidden">
+          <Link to="/about" onClick={() => setMenuOpen(false)} className="flex min-h-12 items-center rounded-lg px-4 text-base font-medium text-zinc-700">About Us</Link>
+          <Link to="/services" onClick={() => setMenuOpen(false)} className="flex min-h-12 items-center rounded-lg px-4 text-base font-medium text-zinc-700">Services</Link>
+          <Link to="/contact" onClick={() => setMenuOpen(false)} className="flex min-h-12 items-center rounded-lg px-4 text-base font-medium text-zinc-700">Industries</Link>
+          <Link to="/our-work" aria-current={location.pathname === "/our-work" ? "page" : undefined} onClick={() => setMenuOpen(false)} className={`flex min-h-12 items-center rounded-lg px-4 text-base font-medium ${location.pathname === "/our-work" ? "text-indigo-700" : "text-zinc-700"}`}>Our Work</Link>
+          <Link to="/services" onClick={() => setMenuOpen(false)} className="flex min-h-12 items-center rounded-lg px-4 text-base font-bold text-trizen-red">Band Explorers</Link>
+          <Link to="/" hash="pricing" onClick={() => setMenuOpen(false)} className="flex min-h-12 items-center rounded-lg px-4 text-base font-medium text-zinc-700">Pricing</Link>
           {navigation.map((item) => {
+            if (item.label === "What we do") return null;
             const active = location.pathname === item.to;
             return (
-              <Link key={`${item.to}-${item.label}`} to={item.to} onClick={() => setMenuOpen(false)} className={`flex min-h-12 items-center rounded-lg px-4 text-base font-medium ${active ? "text-indigo-700" : "text-zinc-700"}`}>
-                {item.label}
+                <Link key={`${item.to}-${item.label}`} to={item.to} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)} className={`flex min-h-12 items-center rounded-lg px-4 text-base font-medium ${active ? "text-indigo-700" : "text-zinc-700"}`}>
+                {item.label === "Get in touch" ? "Contact Us" : item.label}
               </Link>
             );
           })}
           <Button asChild className="mt-5 h-11 w-full">
-            <Link to="/contact" onClick={() => setMenuOpen(false)}>Book a Consultation <CalendarDays aria-hidden="true" /></Link>
+            <Link to="/contact" onClick={() => setMenuOpen(false)}>Get a Free Consultation <CalendarDays aria-hidden="true" /></Link>
           </Button>
         </nav>
       )}
@@ -147,7 +201,7 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-zinc-200 bg-[linear-gradient(180deg,#fff_0%,rgba(238,242,255,.8)_100%)] text-zinc-900">
       <div className="mx-auto px-5 py-10 sm:px-8 lg:px-12 lg:py-12" style={{ maxWidth: "1400px" }}>
-        <div className="grid gap-10 border-b border-zinc-200 pb-8 md:grid-cols-[1.25fr_1fr_1fr]">
+        <div className="grid gap-10 border-b border-zinc-200 pb-8 md:grid-cols-[1.1fr_1.1fr_1fr_1fr]">
           <div>
             <Link to="/" aria-label="Trizen Marketing home" className="inline-flex">
               <img src="/lovable-uploads/trizen-logo.png" alt="Trizen" width={1713} height={393} className="h-7 w-auto" />
@@ -155,6 +209,10 @@ export function SiteFooter() {
             <p className="mt-4 max-w-sm text-sm font-semibold leading-6">Connected marketing for brands ready to grow.</p>
             <p className="mt-2 max-w-sm text-sm leading-6 text-zinc-600">Strategy, media, outdoor, digital, creator, event, and campaign solutions built around real business goals.</p>
           </div>
+          <nav aria-label="Marketing services">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-indigo-700">Services</h2>
+            <div className="grid grid-cols-2 gap-x-5 gap-y-2">{marketingServiceMenu.map(([title]) => <Link key={title} to="/services" className="text-sm text-zinc-600 transition-colors hover:text-indigo-700">{title}</Link>)}</div>
+          </nav>
           <nav aria-label="Marketing navigation">
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-indigo-700">Explore</h2>
             <ul className="space-y-2">
@@ -199,9 +257,23 @@ export function PageFrame({ children }: { children: React.ReactNode }) {
     <>
       <SiteHeader />
       <main>{children}</main>
-      <SiteFooter />
+      <ExpandedFooter />
     </>
   );
+}
+
+function ExpandedFooter() {
+  const groups = [
+    ["Search & Growth", ["SEO Services", "Performance Marketing", "Social Media Marketing", "Marketing Automation"]],
+    ["Creative & Content", ["Content Marketing", "Photography & Video", "Influencer Marketing", "Marketing Collateral"]],
+    ["Community & Entertainment", ["Apartment Marketing", "WhatsApp Marketing", "Band Explorers", "Email & SMS Marketing"]],
+    ["Company", ["About Us", "Our Work", "Pricing", "Contact Us"]],
+  ];
+  return <footer className="bg-[#080b16] text-white"><div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20"><div className="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.2fr_2.8fr]"><div><Link to="/" className="inline-flex"><img src="/lovable-uploads/trizen-logo.png" alt="Trizen Marketing" className="h-8 w-auto brightness-0 invert" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-white/60">Connected marketing for brands ready to grow across digital, media, content, communities, and live experiences.</p><div className="mt-6 flex gap-3">{[{ label: "LinkedIn", href: "https://www.linkedin.com/company/trizenventuresllp/" }, { label: "Instagram", href: "https://www.instagram.com/trizenventures" }, { label: "Facebook", href: "https://www.facebook.com/trizenventures/" }].map(({ label, href }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="rounded-full border border-white/15 px-3 py-2 text-xs text-white/70 transition hover:border-[#2857e8] hover:text-white">{label}</a>)}</div><div className="mt-7 space-y-2 text-sm text-white/70"><a className="block hover:text-white" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><Link className="block hover:text-white" to="/contact">Talk to our team</Link></div></div><div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">{groups.map(([title, links]) => <div key={title}><h2 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#8db7ff]">{title}</h2>  <ul className="space-y-3">{links.map((item) => <li key={item}><Link to={item === "Band Explorers" ? "/services" : item === "Contact Us" ? "/contact" : item === "About Us" ? "/about" : item === "Our Work" ? "/our-work" : "/services"} className="text-sm text-white/65 transition hover:text-white">{item}</Link></li>)}</ul></div>)}</div></div><div className="grid gap-10 border-b border-white/10 py-12 md:grid-cols-3"><div><h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#8db7ff]">Industries</h2><p className="mt-5 text-sm leading-7 text-white/60">Real Estate · Healthcare · Education · Hospitality · Retail · Automotive · Technology · Beauty & Wellness · Local Businesses</p></div><div><h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#8db7ff]">Products & Differentiators</h2><p className="mt-5 text-sm leading-7 text-white/60">Trizen Dialog · Band Explorers · Social Media Packages · Custom Marketing Campaigns</p></div><div><h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#8db7ff]">Explore</h2><p className="mt-5 text-sm leading-7 text-white/60">Blogs · FAQs · Client Spotlights · Marketing Insights · Request a Consultation</p></div></div><div className="footer-discovery-grid"><div><h2>Explore</h2><p>SEO Services · Social Media Marketing · Performance Marketing · Content Marketing · Influencer Marketing · Video Production · WhatsApp Marketing · Lead Generation · Marketing Analytics</p></div><div><h2>Industries</h2><p>Real Estate · Healthcare · Education · Restaurants & Cafés · Hospitality · Retail & Fashion · Automotive · Technology & Startups · Beauty & Wellness · Local Businesses</p></div><div><h2>Locations</h2><p>Hyderabad · Visakhapatnam · Vijayawada · Bengaluru · Chennai · Mumbai · Delhi NCR · Pune · Goa · Pan-India marketing</p></div></div><div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row"><p>© {new Date().getFullYear()} Trizen Ventures LLP. All rights reserved.</p><div className="flex gap-5"><Link to="/contact" className="hover:text-white">Privacy Policy</Link><Link to="/contact" className="hover:text-white">Terms & Conditions</Link><Link to="/contact" className="hover:text-white">Sitemap</Link></div></div></div></footer>;
+}
+
+function FooterLinkDirectory() {
+  return <div className="footer-link-directory"><div><h2>Explore</h2>{["SEO Services", "Social Media Marketing", "Performance Marketing", "Content Marketing", "Influencer Marketing", "Video Production", "WhatsApp Marketing", "Lead Generation", "Marketing Analytics"].map((item) => <Link key={item} to="/services">{item}</Link>)}</div><div><h2>Industries</h2>{["Real Estate", "Healthcare", "Education", "Restaurants & Cafés", "Hospitality", "Retail & Fashion", "Automotive", "Technology & Startups", "Beauty & Wellness", "Local Businesses"].map((item) => <Link key={item} to="/contact">{item}</Link>)}</div><div><h2>Locations</h2>{["Hyderabad", "Visakhapatnam", "Vijayawada", "Bengaluru", "Chennai", "Mumbai", "Delhi NCR", "Pune", "Goa", "Pan-India marketing"].map((item) => <Link key={item} to="/contact">{item}</Link>)}</div></div>;
 }
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
