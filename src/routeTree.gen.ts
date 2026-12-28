@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BandExplorersRouteImport } from './routes/band-explorers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as OurWorkRouteImport } from './routes/our-work'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
 
@@ -25,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BandExplorersRoute = BandExplorersRouteImport.update({
+  id: '/band-explorers',
+  path: '/band-explorers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -42,6 +49,11 @@ const OurWorkRoute = OurWorkRouteImport.update({
   path: '/our-work',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -56,18 +68,22 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/band-explorers': typeof BandExplorersRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/our-work': typeof OurWorkRoute
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/band-explorers': typeof BandExplorersRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/our-work': typeof OurWorkRoute
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
 }
@@ -75,9 +91,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/band-explorers': typeof BandExplorersRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/our-work': typeof OurWorkRoute
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/services_/$slug': typeof ServicesSlugRoute
 }
@@ -86,27 +104,33 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/band-explorers'
     | '/contact'
     | '/industries'
     | '/our-work'
+    | '/pricing'
     | '/services'
     | '/services/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/band-explorers'
     | '/contact'
     | '/industries'
     | '/our-work'
+    | '/pricing'
     | '/services'
     | '/services/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/band-explorers'
     | '/contact'
     | '/industries'
     | '/our-work'
+    | '/pricing'
     | '/services'
     | '/services_/$slug'
   fileRoutesById: FileRoutesById
@@ -114,9 +138,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BandExplorersRoute: typeof BandExplorersRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
   OurWorkRoute: typeof OurWorkRoute
+  PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
 }
@@ -135,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/band-explorers': {
+      id: '/band-explorers'
+      path: '/band-explorers'
+      fullPath: '/band-explorers'
+      preLoaderRoute: typeof BandExplorersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -158,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OurWorkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -178,9 +218,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BandExplorersRoute: BandExplorersRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
   OurWorkRoute: OurWorkRoute,
+  PricingRoute: PricingRoute,
   ServicesRoute: ServicesRoute,
   ServicesSlugRoute: ServicesSlugRoute,
 }

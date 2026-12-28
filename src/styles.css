@@ -216,6 +216,9 @@
   .home-nav-inner nav a:hover > span[aria-hidden="true"], .home-nav-inner nav button:hover > span[aria-hidden="true"] { transform: scaleX(0); }
   .home-nav-inner nav a[aria-current="page"] > span[aria-hidden="true"] { transform: scaleX(1); }
   .home-nav-inner nav a[aria-current="page"] > span.relative::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.5rem; height: 2px; background: var(--trizen-blue); }
+  .home-nav-inner nav > div > a,
+  .home-nav-inner nav > a,
+  .home-nav-inner + * .btn-book { font-weight: 800 !important; }
   header:has(.home-nav-inner) { border: 0 !important; background: transparent !important; }
   .home-header + main section.bg-secondary { background: #fff; }
   .home-header + main section.bg-foreground .bg-primary { background: var(--trizen-blue) !important; color: #fff !important; }
@@ -324,6 +327,33 @@
   .services-feature-visual { min-height: 100%; }
   .contact-info-panel .text-foreground { color: #fff !important; }
   .contact-info-panel .text-muted-foreground { color: rgba(255,255,255,.68) !important; }
+  .marketing-main section { scroll-margin-top: 5rem; }
+  .marketing-main input,
+  .marketing-main textarea,
+  .marketing-main select { border-color: #d7deea; transition: border-color 180ms ease, box-shadow 180ms ease; }
+  .marketing-main input:focus,
+  .marketing-main textarea:focus,
+  .marketing-main select:focus { border-color: var(--trizen-blue); box-shadow: 0 0 0 3px oklch(.39 .16 264 / 14%); outline: none; }
+  .marketing-main a,
+  .marketing-main button { transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+  .marketing-main article { transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
+  .marketing-main > section > div { position: relative; }
+  .page-home h1, .page-about h1, .page-industries h1, .page-contact h1, .page-band-explorers h1 { letter-spacing: -.045em; }
+  .page-home h2, .page-about h2, .page-industries h2, .page-contact h2, .page-band-explorers h2, .page-services h2 { letter-spacing: -.035em; }
+  .page-industries article, .page-about article, .page-band-explorers article, .page-services article, .page-our-work article { border-radius: 1rem; }
+  .page-our-work ul[role="group"] button, .page-industries button { min-height: 2.5rem; }
+  .page-contact form button, .page-band-explorers form button { box-shadow: 0 8px 20px rgba(15,23,42,.12); }
+  .page-contact form, .page-band-explorers form { border-radius: 1.25rem; }
+  [class*="page-services-"] h1 { letter-spacing: -.04em; }
+  .page-about > section:not(:first-child) { position: relative; }
+  .page-about > section:not(:first-child)::before { content: ""; position: absolute; left: max(1.25rem, calc((100vw - 1360px) / 2)); right: max(1.25rem, calc((100vw - 1360px) / 2)); top: 0; height: 1px; background: #e5eaf2; }
+  .page-about article { box-shadow: 0 1px 0 rgba(15,23,42,.02); }
+  .page-about article:hover { border-color: #b8cdfc; box-shadow: 0 14px 32px rgba(15,23,42,.07); }
+  .page-about section:last-child h2 { max-width: 760px; }
+  @media (max-width: 640px) {
+    .marketing-main h1 { letter-spacing: -0.035em; }
+    .marketing-main h2 { letter-spacing: -0.025em; }
+  }
   #industries article { position: relative; min-height: 390px; overflow: hidden; transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
   #industries article::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--trizen-blue); transform: scaleX(0); transform-origin: left; transition: transform 300ms ease; }
   #industries article:hover { border-color: oklch(.78 .09 264); box-shadow: 0 12px 30px rgba(15,23,42,.07); }
