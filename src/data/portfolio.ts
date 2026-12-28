@@ -45,6 +45,16 @@ export const portfolioPosts = [
   { handle: "trizenacademy", title: "Education campaign storytelling", image: "DhVUuL7BBhV.jpg" },
   { handle: "drstethos", title: "Healthcare audience engagement", image: "DerSe_MlOuM.webp" },
   { handle: "extrahand.in", title: "Neighborhood marketing that works", image: "DhQHc8ki8xu.jpg" },
+  {
+    handle: "trizenindia",
+    title: "Turning everyday enquiries into brand moments",
+    image: "DhVkrDWzBbj.jpg",
+  },
+  {
+    handle: "trizencommunity",
+    title: "Stories from a community in motion",
+    image: "Df3iKITE865.webp",
+  },
 ] as const;
 
 export type PortfolioHandle = (typeof portfolioPosts)[number]["handle"];
