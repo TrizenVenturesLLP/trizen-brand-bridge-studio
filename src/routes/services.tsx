@@ -84,9 +84,9 @@ const section = width + " py-14 lg:py-20";
 const heading =
   "max-w-3xl text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl";
 const primary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-trizen-blue px-5 text-sm font-bold text-white shadow-sm hover:brightness-95";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-trizen-blue px-5 text-sm font-bold text-white shadow-sm hover:bg-primary-hover";
 const secondary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 hover:bg-blue-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-white px-5 text-sm font-bold text-foreground hover:bg-secondary";
 const textLink =
   "inline-flex min-h-11 items-center gap-2 text-sm font-bold text-trizen-blue underline-offset-4 hover:underline";
 
@@ -106,12 +106,12 @@ function Points({ items }: { items: string[] }) {
 function FeatureVisual({ index }: { index: number }) {
   if (index === 0)
     return (
-      <div className="flex min-h-80 items-center justify-center gap-3 overflow-hidden rounded-3xl bg-indigo-50 p-6">
+      <div className="flex min-h-80 items-center justify-center gap-3 overflow-hidden rounded-3xl bg-secondary p-6">
         {["DhSmqr5iVeQ.jpg", "DhVUuL7BBhV.jpg"].map((file, i) => (
           <div
             key={file}
             className={
-              "w-2/5 max-w-36 overflow-hidden rounded-[1.5rem] border-[5px] border-slate-900 bg-white shadow-xl " +
+              "w-2/5 max-w-36 overflow-hidden rounded-[1.5rem] border-[5px] border-navy bg-white shadow-xl " +
               (i ? "rotate-3 translate-y-3" : "-rotate-3 -translate-y-3")
             }
           >
@@ -127,55 +127,55 @@ function FeatureVisual({ index }: { index: number }) {
     );
   if (index === 1)
     return (
-      <figure className="rounded-3xl border border-blue-100 bg-blue-50 p-4 sm:p-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <figure className="rounded-3xl border border-border bg-secondary p-4 sm:p-6">
+        <div className="rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <figcaption>
               <p className="font-bold">Campaign performance</p>
-              <p className="mt-1 text-xs text-slate-500">Illustrative data · Enquiries by week</p>
+              <p className="mt-1 text-xs text-muted-foreground">Illustrative data · Enquiries by week</p>
             </figcaption>
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-trizen-blue">+32%</span>
+            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-trizen-blue">+32%</span>
           </div>
           <div className="mt-6 space-y-4">
             {[['Week 1', 12], ['Week 2', 18], ['Week 3', 16], ['Week 4', 24]].map(([week, value]) => (
               <div key={String(week)}>
-                <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-600">
+                <div className="mb-2 flex items-center justify-between text-xs font-semibold text-body-text">
                   <span>{week}</span><span>{value} enquiries</span>
                 </div>
-                <div className="h-3 overflow-hidden rounded-full bg-blue-50">
+                <div className="h-3 overflow-hidden rounded-full bg-secondary">
                   <div className="h-full rounded-full bg-trizen-blue" style={{ width: `${Number(value) / 24 * 100}%` }} />
                 </div>
               </div>
             ))}
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3 border-t pt-5">
-            <div><p className="text-xs text-slate-500">Total enquiries</p><p className="mt-1 text-2xl font-extrabold">70</p></div>
-            <div><p className="text-xs text-slate-500">Best week</p><p className="mt-1 text-2xl font-extrabold">Week 4</p></div>
+            <div><p className="text-xs text-muted-foreground">Total enquiries</p><p className="mt-1 text-2xl font-extrabold">70</p></div>
+            <div><p className="text-xs text-muted-foreground">Best week</p><p className="mt-1 text-2xl font-extrabold">Week 4</p></div>
           </div>
         </div>
       </figure>
     );
   return (
-    <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-5 sm:p-7">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="rounded-3xl border border-border bg-secondary p-5 sm:p-7">
+      <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-sm font-bold">Trizen Dialog</p>
-            <p className="mt-1 text-xs text-slate-500">Campaign performance overview</p>
+            <p className="mt-1 text-xs text-muted-foreground">Campaign performance overview</p>
           </div>
           <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Live</span>
         </div>
         <div className="mt-5 grid grid-cols-2 gap-3">
           {[["Messages sent", "100"], ["Delivery rate", "98.0%"], ["Read rate", "75.0%"], ["Events ingested", "12"]].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-semibold text-slate-500">{label}</p>
+            <div key={label} className="rounded-xl border border-border bg-secondary p-4">
+              <p className="text-xs font-semibold text-muted-foreground">{label}</p>
               <p className="mt-2 text-2xl font-extrabold tracking-tight">{value}</p>
             </div>
           ))}
         </div>
-        <div className="mt-4 rounded-xl bg-[#101b38] p-4 text-sm text-white">
+        <div className="mt-4 rounded-xl bg-navy p-4 text-sm text-white">
           <p className="font-bold">Sample WhatsApp message</p>
-          <p className="mt-1 text-white/75">Hi Priya, thanks for your enquiry. Would you like to see this month’s offers?</p>
+          <p className="mt-1 text-secondary">Hi Priya, thanks for your enquiry. Would you like to see this month’s offers?</p>
         </div>
       </div>
     </div>
@@ -203,7 +203,7 @@ function Portfolio() {
             key={item}
             aria-pressed={filter === item}
             onClick={() => setFilter(item)}
-            className="min-h-10 rounded-full border px-4 text-sm font-semibold aria-pressed:bg-slate-900 aria-pressed:text-white"
+            className="min-h-10 rounded-full border bg-white px-4 text-sm font-semibold hover:border-primary aria-pressed:bg-primary aria-pressed:text-white"
           >
             {item}
           </button>
@@ -216,14 +216,14 @@ function Portfolio() {
               src={post.src}
               alt={post.title}
               loading="lazy"
-              className="h-60 w-full bg-slate-50 object-contain"
+              className="h-60 w-full bg-secondary object-contain"
             />
             <div className="p-5">
               <p className="text-xs font-bold text-trizen-blue">
                 {portfolioClients[post.handle]} · {post.category}
               </p>
               <h3 className="mt-2 text-xl font-bold">{post.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{post.description}</p>
+              <p className="mt-2 text-sm leading-6 text-body-text">{post.description}</p>
               <a href={post.href} target="_blank" rel="noreferrer" className={textLink}>
                 {post.category === "Reels & Videos" ? "Watch on Instagram" : "View Project"}{" "}
                 <ArrowRight size={15} />
@@ -233,7 +233,7 @@ function Portfolio() {
         ))}
       </div>
       {!visible.length && (
-        <p role="status" className="rounded-xl border p-6 text-slate-600">
+        <p role="status" className="rounded-xl border p-6 text-body-text">
           There are no published projects in this selection.{" "}
           <button
             type="button"
@@ -255,7 +255,7 @@ function ServicesPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   return (
     <PageFrame>
-      <section className="border-b bg-white">
+      <section className="border-b bg-background">
         <div className={section + " grid items-center gap-10 lg:grid-cols-[1.12fr_1fr]"}>
           <div>
             <Eyebrow>Our services</Eyebrow>
@@ -277,13 +277,13 @@ function ServicesPage() {
               </Link>
             </div>
           </div>
-          <div className="relative isolate grid grid-cols-[1fr_.65fr] items-center gap-3 rounded-3xl bg-blue-50 p-6 sm:p-9">
+          <div className="relative isolate grid grid-cols-[1fr_.65fr] items-center gap-3 rounded-3xl bg-secondary p-6 sm:p-9">
             <img
               src="/trizen-startup-team.png"
               alt="Creative team planning a marketing campaign"
               className="w-full mix-blend-multiply"
             />
-            <div className="space-y-3 border-l border-blue-200 pl-3">
+            <div className="space-y-3 border-l border-border pl-3">
               {[
                 [UsersRound, "Social media"],
                 [Megaphone, "Advertising"],
@@ -331,7 +331,7 @@ function ServicesPage() {
                   <h3 className="mt-5 max-w-2xl text-2xl font-bold leading-snug sm:text-4xl">
                     {service.name}
                   </h3>
-                  <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
+                  <p className="mt-4 max-w-xl text-base leading-7 text-body-text">
                     {service.description}
                   </p>
                   <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -355,7 +355,7 @@ function ServicesPage() {
           })}
         </div>
       </section>
-      <section className="border-y bg-white">
+      <section className="border-y bg-background">
         <div className={section}>
           <Eyebrow>In focus</Eyebrow>
           <h2 className={heading}>Discover Our Featured Marketing Solutions</h2>
@@ -363,7 +363,7 @@ function ServicesPage() {
             {featured.map((item, i) => (
               <article
                 key={item.title}
-                className="grid items-center gap-8 border-b border-slate-200 py-8 sm:py-10 lg:grid-cols-2 lg:gap-14 lg:py-12"
+                className="grid items-center gap-8 border-b border-border py-8 sm:py-10 lg:grid-cols-2 lg:gap-14 lg:py-12"
               >
                 <div className={i % 2 ? "md:order-2" : ""}>
                   <FeatureVisual index={i} />
@@ -392,12 +392,12 @@ function ServicesPage() {
           </div>
         </div>
       </section>
-      <section id="band-explorers" className="band-explorers-section min-h-screen bg-[#101b38] text-white">
+      <section id="band-explorers" className="band-explorers-section min-h-screen bg-navy text-white">
         <div className="band-explorers-inner grid min-h-screen items-center gap-0 md:grid-cols-2">
           <div className="px-5 py-12 sm:px-8 lg:py-16 lg:pl-12 xl:pl-[max(3rem,calc((100vw-1360px)/2+3rem))]">
             <Eyebrow light>Live music &amp; entertainment</Eyebrow>
             <h2 className={heading}>Bring Your Events to Life with Band Explorers</h2>
-            <p className="my-5 leading-7 text-slate-200">
+            <p className="my-5 leading-7 text-highlight">
               From corporate gatherings and community celebrations to weddings and restaurant
               evenings, Band Explorers brings live music and entertainment to your special
               occasions.
@@ -449,7 +449,7 @@ function ServicesPage() {
         </ol>
       </section>
       <Portfolio />
-      <section className="border-t bg-white">
+      <section className="border-t bg-background">
         <div className={section + " grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr]"}>
           <div>
             <Eyebrow>FAQs</Eyebrow>
@@ -476,33 +476,12 @@ function ServicesPage() {
                 <p
                   id={`service-answer-${i}`}
                   hidden={openFaq !== i}
-                  className="pb-5 text-sm leading-6 text-slate-600"
+                  className="pb-5 text-sm leading-6 text-body-text"
                 >
                   {a}
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-      <section className="bg-[#101b38] text-white">
-        <div className={section}>
-          <h2 className={heading}>Not Sure Which Marketing Service You Need?</h2>
-          <p className="mt-4 max-w-2xl leading-7 text-slate-200">
-            Tell us about your business, challenges and goals. Our team will help you identify the
-            right combination of marketing services for your requirements.
-          </p>
-          <div className="my-6 flex flex-wrap gap-3">
-            <Link to="/contact" className={primary}>
-              Book a Free Consultation
-            </Link>
-            <a href="https://wa.me/918639648822" className={secondary}>
-              Chat on WhatsApp
-            </a>
-          </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <a href="tel:+918639648822">+91 86396 48822</a>
-            <a href="mailto:sales@trizenventures.com">sales@trizenventures.com</a>
           </div>
         </div>
       </section>

@@ -1,11 +1,8 @@
-import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, CircleCheck } from "lucide-react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ContactButton, Eyebrow, PageFrame } from "@/components/marketing-site";
-import { catalog } from "@/data/services";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 
-const processes = ["Understand your goals", "Research your audience", "Build the strategy", "Create and execute", "Measure and improve"];
-const benefits = ["Clearer brand visibility", "Relevant audience reach", "Practical campaign execution", "Measurable business activity", "Ongoing optimization"];
+import { ServiceDetailPage } from "@/components/service-detail";
+import { serviceDetails } from "@/data/service-details";
+import { catalog } from "@/data/services";
 const slugAliases: Record<string, string> = {
   "social-media-marketing": "social-media",
   "photography-video-production": "photography-video",
@@ -15,28 +12,23 @@ const slugAliases: Record<string, string> = {
 };
 
 export const Route = createFileRoute("/services_/$slug")({
-  loader: ({ params }) => catalog.find((service) => service.slug === (slugAliases[params.slug] ?? params.slug)) ?? (() => { throw notFound(); })(),
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.name ?? "Services"} | Trizen Marketing` }, { name: "description", content: loaderData?.description }] }),
+  loader: ({ params }) =>
+    catalog.find((service) => service.slug === (slugAliases[params.slug] ?? params.slug)) ??
+    (() => {
+      throw notFound();
+    })(),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.name ?? "Services"} | Trizen Marketing` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
   component: ServiceDetail,
 });
 
 function ServiceDetail() {
-  const service = Route.useLoaderData();
-  const [openFaq, setOpenFaq] = useState(0);
-  const related = catalog.filter((item) => item.slug !== service.slug).slice(0, 3);
-  const faq = [
-    [`What is included in ${service.name}?`, `${service.description} The exact scope can be tailored to your objectives, audience and campaign requirements.`],
-    ["How do you measure performance?", "We agree relevant goals and review available campaign, audience and business metrics throughout the engagement."],
-    ["Can this service be combined with other services?", "Yes. Combining complementary services often creates a more consistent customer journey and stronger campaign execution."],
-  ];
-  return <PageFrame>
-    <section className="border-b bg-[#101b38] text-white"><div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"><Link to="/services" hash="services-grid" className="text-sm font-semibold text-blue-200">← All services</Link><div className="mt-12 grid items-end gap-10 lg:grid-cols-[1fr_.65fr]"><div><Eyebrow light>{service.name}</Eyebrow><h1 className="mt-4 max-w-4xl text-5xl font-extrabold leading-tight tracking-tight sm:text-7xl">{service.name}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">{service.description}</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 text-sm font-bold text-[#101b38]">Request a Consultation <ArrowRight size={16}/></Link><a href="#details" className="inline-flex min-h-12 items-center rounded-lg border border-white/25 px-5 text-sm font-bold">Explore the service</a></div></div><div className="rounded-2xl border border-white/10 bg-white/5 p-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-blue-200">What you can expect</p><ul className="mt-5 space-y-3">{service.points.map((point) => <li key={point} className="flex gap-2 text-sm text-white/85"><Check className="mt-0.5 size-4 shrink-0 text-blue-300"/>{point}</li>)}</ul></div></div></div></section>
-    <section id="details" className="bg-white"><div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"><div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><div><Eyebrow>About the service</Eyebrow><h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">A practical solution built around your goals.</h2></div><div><p className="max-w-2xl text-lg leading-8 text-muted-foreground">{service.description} Our team brings planning, creative execution and performance thinking together so the work supports a clear business objective.</p><div className="mt-8 grid gap-3 sm:grid-cols-2">{benefits.map((benefit) => <div key={benefit} className="flex gap-2 rounded-xl border border-slate-200 p-4 text-sm font-semibold"><CircleCheck className="size-4 shrink-0 text-trizen-blue"/>{benefit}</div>)}</div></div></div></div></section>
-    <section className="border-y bg-slate-50"><div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20"><Eyebrow>What we can deliver</Eyebrow><h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">Explore the sub-services</h2><div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{service.details.map((detail, i) => <article key={detail} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="text-xs font-bold tracking-[.18em] text-trizen-blue">{String(i + 1).padStart(2, "0")}</span><h3 className="mt-8 text-lg font-bold">{detail}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">A focused part of your {service.name.toLowerCase()} plan, shaped around your audience and objectives.</p></article>)}</div></div></section>
-    <section className="bg-white"><div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20"><Eyebrow>Our working process</Eyebrow><h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">From understanding to improvement.</h2><ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{processes.map((step, i) => <li key={step} className="rounded-2xl border border-slate-200 p-5"><span className="text-sm font-extrabold text-trizen-blue">0{i + 1}</span><h3 className="mt-8 font-bold">{step}</h3></li>)}</ol></div></section>
-    {service.slug === "social-media" && <section id="packages" className="border-y bg-slate-50"><div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20"><Eyebrow>Pricing & packages</Eyebrow><h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">Choose the right level of support.</h2><div className="mt-9 grid gap-4 lg:grid-cols-3">{[["Presence", "₹12,999", "For consistent visibility"], ["Growth", "₹16,999", "For active audience growth"], ["Premium", "₹24,999", "For a connected campaign"]].map(([name, price, text]) => <div key={name} className="rounded-2xl border border-slate-200 bg-white p-6"><h3 className="text-xl font-bold">{name}</h3><p className="mt-5 text-3xl font-extrabold text-trizen-blue">{price}<span className="text-sm font-semibold text-muted-foreground">/month</span></p><p className="mt-3 text-sm text-muted-foreground">{text}</p></div>)}</div></div></section>}
-    <section className="bg-white"><div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[.7fr_1.3fr] lg:px-12 lg:py-20"><div><Eyebrow>FAQs</Eyebrow><h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">Questions about this service.</h2></div><div className="divide-y border-y">{faq.map(([question, answer], i) => <div key={question}><button type="button" onClick={() => setOpenFaq(openFaq === i ? -1 : i)} className="flex w-full items-center justify-between gap-4 py-5 text-left font-bold">{question}<ChevronDown className={`size-4 shrink-0 ${openFaq === i ? "rotate-180" : ""}`}/></button>{openFaq === i && <p className="pb-5 text-sm leading-7 text-muted-foreground">{answer}</p>}</div>)}</div></div></section>
-    <section className="border-t bg-white"><div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20"><Eyebrow>Related services</Eyebrow><h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">You may also be interested in</h2><div className="mt-8 grid gap-4 lg:grid-cols-3">{related.map((item) => <Link key={item.slug} to="/services/$slug" params={{ slug: item.slug }} className="group rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-md"><p className="text-xs font-bold uppercase tracking-wider text-trizen-blue">Trizen Marketing</p><h3 className="mt-5 text-xl font-bold">{item.name}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-trizen-blue">Explore service <ArrowRight size={15}/></span></Link>)}</div></div></section>
-    <section className="bg-[#101b38] text-white"><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:px-12 lg:py-20"><div><Eyebrow light>Let's discuss your requirements</Eyebrow><h2 className="mt-4 max-w-3xl text-4xl font-extrabold sm:text-5xl">Ready to build a better {service.name.toLowerCase()} plan?</h2><p className="mt-4 max-w-2xl leading-7 text-white/70">Tell us about your objectives, audience and current challenges. We will help you identify a practical next step.</p></div><ContactButton>Discuss this service</ContactButton></div></section>
-  </PageFrame>;
+  const { slug } = Route.useLoaderData();
+  const service = serviceDetails.find((item) => item.slug === slug);
+  if (!service) throw notFound();
+  return <ServiceDetailPage key={slug} service={service} />;
 }

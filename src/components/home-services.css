@@ -1,0 +1,211 @@
+.home-services {
+  background: var(--background);
+  color: #0d0e1c;
+  padding-block: clamp(42px, 4vw, 64px) 0;
+  --service-display: "Plus Jakarta Sans", sans-serif;
+}
+.services-intro {
+  display: grid;
+  grid-template-columns: 55% 42%;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0 1.5% clamp(54px, 6vw, 84px);
+}
+.services-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font: 800 14px/1.3 var(--service-display);
+  color: var(--primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+.services-label::before {
+  content: "";
+  width: 0.7em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.services-intro h2 {
+  font: 800 clamp(44px, 5.2vw, 74px)/1.02 var(--font-display);
+  letter-spacing: -0.055em;
+}
+.services-intro em {
+  display: block;
+  color: var(--primary);
+  font:
+    italic 1.23em/1 "Instrument Serif",
+    serif;
+  width: fit-content;
+  transform: scaleX(1.06);
+  transform-origin: left;
+  letter-spacing: 0.005em;
+  -webkit-text-stroke: 0.036em;
+}
+.services-intro em span {
+  position: relative;
+}
+.services-intro em svg {
+  position: absolute;
+  bottom: -0.04em;
+  left: 1%;
+  width: 68%;
+  color: var(--orange);
+}
+.services-summary p {
+  font-size: clamp(17px, 1.65vw, 22px);
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  color: #282b40;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+.services-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(16px, 2.5vw, 38px);
+  margin-top: 26px;
+}
+.services-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 48px;
+  font-size: clamp(14px, 1.38vw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.services-actions svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.services-actions a:first-child {
+  background: var(--primary);
+  color: white;
+  border-radius: 18px;
+  padding: 0.75em 1.3em;
+}
+.services-actions a:first-child:hover {
+  background: var(--primary-hover);
+}
+.services-actions a:last-child:hover,
+.services-list a:hover h3 {
+  color: var(--primary);
+}
+.home-services a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+.services-list {
+  display: grid;
+  grid-template-columns: 1.08fr 1.04fr 1fr;
+  column-gap: 4.5%;
+  overflow: clip;
+}
+.services-list li {
+  position: relative;
+}
+/* Each row shares one continuous divider, including the column gaps. */
+.services-list li::before {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 1px;
+  background: #c9c6bf;
+}
+.services-list a {
+  display: grid;
+  height: 100%;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 10px clamp(12px, 1.6vw, 24px);
+  padding: clamp(32px, 3.8vw, 56px) 0;
+}
+.service-symbol {
+  position: relative;
+  grid-row: span 2;
+  width: clamp(32px, 3.35vw, 46px);
+  color: var(--primary);
+  align-self: start;
+}
+.service-symbol svg {
+  width: 100%;
+  height: auto;
+}
+.service-symbol :is(.service-heart, .service-phone) {
+  position: absolute;
+  width: 44%;
+  left: 28%;
+  top: 25%;
+  fill: currentColor;
+}
+.service-symbol .service-heart {
+  color: var(--orange);
+}
+.service-symbol .service-phone {
+  top: 28%;
+}
+.services-list h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font: 800 clamp(17px, 1.77vw, 24px)/1.25 var(--service-display);
+  letter-spacing: -0.045em;
+  -webkit-text-stroke: 0.018em;
+  padding-top: 0.23em;
+}
+.services-list h3 svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.5;
+}
+.services-list p {
+  font-size: clamp(15px, 1.34vw, 18px);
+  color: #393e53;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  max-width: 27ch;
+  text-wrap: balance;
+}
+@media (max-width: 999px) {
+  .services-intro {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-inline: 0;
+    padding-bottom: 36px;
+  }
+  .services-intro h2 {
+    font-size: clamp(30px, 9.6vw, 62px);
+  }
+  .services-summary p {
+    max-width: 56ch;
+  }
+  .services-actions {
+    margin-top: 18px;
+  }
+  .services-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .services-label {
+    font-size: 12px;
+  }
+  .services-list {
+    grid-template-columns: 1fr;
+  }
+  .services-list a {
+    padding-block: 24px;
+    gap: 6px 14px;
+  }
+  .services-list p {
+    max-width: 38ch;
+  }
+  .services-actions {
+    gap: 5px 16px;
+  }
+}

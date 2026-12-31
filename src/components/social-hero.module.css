@@ -1,0 +1,303 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/hero/plusjakartasans.woff2") format("woff2");
+}
+.hero {
+  /* Offset the home shell's negative margin and clear the absolute header. */
+  --header: 109px;
+  --next-section-peek: clamp(72px, 9svh, 84px);
+  --paper: #fffcf6;
+  padding-top: calc(190px + var(--header));
+  color: #10121b;
+  background: var(--paper);
+}
+.hero button {
+  cursor: pointer;
+}
+.hero :is(button, a):focus-visible {
+  outline: 3px solid #254bee;
+  outline-offset: 2px;
+}
+.scene {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 55% 45%;
+  min-height: clamp(435px, calc(100svh - var(--header) - var(--next-section-peek)), 960px);
+}
+.showcase {
+  position: absolute;
+  inset: 0 34% 0 0;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  overflow: hidden;
+}
+.showcase img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 12% 27%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.showcase img[aria-hidden="false"] {
+  opacity: 1;
+}
+.showcase:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 57%,
+      rgba(255, 252, 246, 0.15) 69%,
+      rgba(255, 252, 246, 0.86) 83%,
+      var(--paper) 96%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 12% 103%,
+      var(--paper) 12%,
+      rgba(255, 252, 246, 0.93) 51%,
+      transparent 100%
+    );
+}
+.copy {
+  position: relative;
+  grid-column: 2;
+  padding: 46px 2.5vw 46px 0;
+  max-width: 860px;
+}
+.label,
+.counter {
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  line-height: 1.5;
+}
+.copy .label {
+  color: #254bee;
+}
+.hero .copy h1 {
+  font:
+    800 clamp(30px, 4.17vw, 72px)/1.08 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.049em;
+  margin: clamp(18px, 1.5vw, 28px) 0 0;
+}
+.copy h1 span {
+  display: block;
+  color: #254bee;
+}
+.copy .description {
+  font-size: clamp(18px, 1.25vw, 20px);
+  line-height: 1.62;
+  color: #344054;
+  letter-spacing: -0.014em;
+  margin-top: clamp(22px, 1.8vw, 32px);
+  max-width: 45ch;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px clamp(20px, 2.2vw, 40px);
+  margin-top: clamp(24px, 2.2vw, 40px);
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 56px;
+  font-size: clamp(15px, 1.08vw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.actions a:first-child {
+  background: #254bee;
+  color: white;
+  border-radius: 11px;
+  padding: 0 1.45em;
+}
+.actions a:first-child:hover {
+  background: #1939c9;
+}
+.actions a:last-child:hover,
+.buttons button:hover {
+  color: #254bee;
+}
+.actions svg {
+  width: 1.23em;
+  height: 1.23em;
+}
+.controls {
+  position: absolute;
+  bottom: clamp(22px, 4.3svh, 54px);
+  left: clamp(24px, 4vw, 72px);
+  z-index: 1;
+}
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+}
+.counter span {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.counter span:before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: #10121b;
+}
+.controls strong {
+  display: block;
+  margin: 5px 0 9px;
+  font:
+    800 clamp(24px, 2vw, 36px)/1.2 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.buttons {
+  display: flex;
+  align-items: center;
+  margin-left: -12px;
+}
+.buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.buttons svg {
+  stroke-width: 1.8;
+}
+.progress {
+  width: clamp(105px, 11vw, 210px);
+  height: 3px;
+  border-radius: 2px;
+  background: #10121b33;
+  margin-left: 15px;
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #254bee;
+  transform-origin: left;
+  animation: advance 6s linear both;
+}
+@keyframes advance {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 1100px) {
+  .copy .description {
+    font-size: 17px;
+  }
+  .actions {
+    gap: 6px 18px;
+  }
+  .actions a {
+    font-size: 14px;
+    min-height: 52px;
+  }
+  .actions a:first-child {
+    padding-inline: 15px;
+  }
+  .label {
+    font-size: 12px;
+  }
+  .showcase img {
+    object-position: 23% center;
+  }
+  .scene {
+    min-height: clamp(460px, calc(100svh - var(--header) - var(--next-section-peek)), 68vw);
+  }
+}
+@media (max-width: 760px) {
+  .scene {
+    display: block;
+    min-height: 0;
+  }
+  .showcase {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(320px, 87vw, 480px);
+  }
+  .showcase img {
+    object-position: 20% 40%;
+  }
+  .showcase:after {
+    background:
+      linear-gradient(0deg, var(--paper), rgba(255, 252, 246, 0.88) 15%, transparent 44%),
+      radial-gradient(ellipse 90% 38% at 0% 98%, #fffcf6ee 15%, transparent);
+  }
+  .controls {
+    left: 6%;
+    bottom: 8px;
+  }
+  .controls strong {
+    font-size: 22px;
+    margin: 3px 0;
+  }
+  .counter {
+    font-size: 11px;
+  }
+  .copy {
+    padding: 22px 6% 26px;
+  }
+  .hero .copy h1 {
+    font-size: clamp(26px, 8.5vw, 54px);
+    margin-top: 14px;
+  }
+  .copy .description {
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .label {
+    font-size: clamp(10px, 2.9vw, 14px);
+  }
+  .actions {
+    margin-top: 22px;
+    gap: 6px 4vw;
+  }
+  .actions a {
+    font-size: clamp(13px, 3.6vw, 16px);
+    gap: 5px;
+  }
+}
+@media (max-width: 365px) {
+  .actions a:first-child {
+    width: 100%;
+  }
+  .actions {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    transition: none !important;
+  }
+}
