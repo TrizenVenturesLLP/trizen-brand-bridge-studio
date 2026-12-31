@@ -235,25 +235,6 @@ const footerServices: [keyof typeof serviceMenuSlugs, string][] = [
 
 const footerIndustries = ["Restaurants & Cafés", "Healthcare", "Retail & Fashion", "Real Estate", "Education"];
 
-function FooterWordmark() {
-  return (
-    <svg aria-hidden="true" className="footer-wordmark" viewBox="0 0 1050 134">
-      <defs>
-        <pattern id="footer-dots" width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.94" fill="white" />
-        </pattern>
-        <pattern id="footer-dots-mobile" width="8" height="8" patternUnits="userSpaceOnUse">
-          <circle cx="4" cy="4" r="2.7" fill="white" />
-        </pattern>
-      </defs>
-      <text x="-2" y="102" fontFamily="Arial, sans-serif" fontWeight="bold" fontSize="143"
-        textLength="1034" lengthAdjust="spacingAndGlyphs" letterSpacing="-4"
-        fill="url(#footer-dots)" stroke="url(#footer-dots)" strokeWidth="1.5">Trizen Marketing</text>
-      <circle cx="1039" cy="92" r="9.5" fill="#FF632E" />
-    </svg>
-  );
-}
-
 export function SiteFooter({ showCTA = true }: { showCTA?: boolean }) {
   return (
     <footer className="marketing-footer">
@@ -320,7 +301,6 @@ export function SiteFooter({ showCTA = true }: { showCTA?: boolean }) {
             <Link to="/band-explorers">Band Explorers</Link>
           </nav>
         </div>
-        <FooterWordmark />
         <div className="footer-legal">
           <p>© {new Date().getFullYear()} Trizen Ventures LLP. All rights reserved.</p>
           <a href="https://trizenventures.com/privacy/">Privacy Policy</a>
